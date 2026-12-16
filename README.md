@@ -1,5 +1,11 @@
 # NEON SHADOW — Stealth Game
 
+![make.fun](https://make.fun/badge/best-stealth-game-20261216-1200.svg)
+![rank](https://make.fun/badge/best-stealth-game-20261216-1200/zjl445/neon-shadow/rank.svg)
+![reward](https://make.fun/badge/best-stealth-game-20261216-1200/zjl445/neon-shadow/reward.svg)
+
+Entry for [make.fun — Make the best stealth game](https://make.fun/bounty/best-stealth-game-20261216-1200).
+
 A complete, original top-down stealth game in a **single self-contained
 `game/index.html`** (inline CSS/JS, zero external assets — no images, fonts,
 libraries, or network requests). Bright, colorful vaults; guards with raycast
