@@ -1,117 +1,77 @@
-# NEON SHADOW — Stealth Game
+# NEON SHADOW
 
-![make.fun](https://make.fun/badge/best-stealth-game-20261216-1200.svg)
-![rank](https://make.fun/badge/best-stealth-game-20261216-1200/zjl445/neon-shadow/rank.svg)
-![reward](https://make.fun/badge/best-stealth-game-20261216-1200/zjl445/neon-shadow/reward.svg)
+[![make.fun bounty](https://make.fun/badge/best-stealth-game-20261216-1200.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
+[![rank](https://make.fun/badge/best-stealth-game-20261216-1200/zjl445/neon-shadow/rank.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
+[![reward](https://make.fun/badge/best-stealth-game-20261216-1200/zjl445/neon-shadow/reward.svg)](https://make.fun/bounty/best-stealth-game-20261216-1200)
 
-Entry for [make.fun — Make the best stealth game](https://make.fun/bounty/best-stealth-game-20261216-1200).
+Entry for the make.fun bounty
+[Make the best stealth game](https://make.fun/bounty/best-stealth-game-20261216-1200).
 
-A complete, original top-down stealth game in a **single self-contained
-`game/index.html`** (inline CSS/JS, zero external assets — no images, fonts,
-libraries, or network requests). Bright, colorful vaults; guards with raycast
-vision cones; cover, cameras, lasers, gadgets, and an exit to reach unseen.
+## The game
 
-**To play:** open `game/index.html` in any modern desktop browser. No server,
-build step, or install needed — it plays fully offline from its own file.
+NEON SHADOW is a bright, colorful top-down stealth game in a single
+self-contained HTML file. You are an orange ninja thief raiding five
+emerald vaults. Slip past blue-uniform guards and their yellow vision
+cones, dodge rotating security cameras and blinking red laser
+tripwires, hide behind crates, steal the glowing core, grab extra
+cash if you dare, and reach EXIT unseen.
 
-## The job
+### Features
 
-Five guarded vaults with locked doors and gadgets. In each one: grab the
-glowing **cash pile 💰** (plus optional **+150 bonus cash** piles), then reach
-the **EXIT** door. Getting spotted (detection meter fills) or grabbed by a
-guard restarts the level. Clear all five vaults for the win screen.
+- 5 hand-built levels: Vault I to Vault V - The Black Vault
+- Guards with ray-clipped vision cones, patrol / investigate /
+  chase AI, and ? / ! alert badges
+- Rotating security cameras with blue cones that raise the alarm
+- Blinking laser tripwires - sneak (C) to duck underneath
+- Items: decoy noisemaker (Q), invisibility cloak, speed boots,
+  one-hit shield, and a keycard for orange locked doors
+- Extra cash piles, score, timer, detection meter and minimap
+- Screen shake, particles, floating score text and confetti bursts
+- Keyboard and touch controls (virtual joystick + buttons)
+- Tiny WebAudio sound effects, zero external assets, works offline
 
-## Controls
+### Controls
 
-| Input | Action |
-|---|---|
-| **WASD / Arrow keys** | Move |
-| **Shift** (hold) | Run — fast, but a big red noise ring gives you away |
-| **C** | Toggle sneak / crouch — slow, nearly silent, guards see you from less far |
-| **Q** | Throw a decoy 🔊 — guards investigate the noise (start with 1, pickups +2) |
-| **P / Esc** | Pause |
-| **R** | Restart level |
-| **M** | Minimap on/off |
-| **Enter** | Start / next level |
-| **Touch** | Drag on the canvas for a virtual joystick; SNEAK / RUN / DECOY / PAUSE buttons appear on touch devices |
+| Key | Action |
+| --- | --- |
+| WASD / Arrow keys | Move |
+| Shift | Run (fast but loud) |
+| C | Sneak (quiet, ducks under lasers) |
+| Q | Throw decoy |
+| R | Restart level |
+| Enter | Start / continue |
 
-## How the stealth works
+## Run it
 
-- **Vision cones** are raycast against the walls, so cones visibly stop at
-  corners — if the bright cone doesn't touch you, the guard can't see you.
-- **Detection meter** (top HUD) fills faster the closer you are, slower when
-  sneaking, faster when running. At ~42% the guard gives chase; at 100%
-  (or on contact) you're caught — so a near miss is recoverable.
-- **Noise:** running broadcasts a large radius, walking a small one, sneaking
-  only a tiny one. Guards who hear you investigate the spot ("?"), look
-  around, then return to patrol. Sound is muffled through walls.
-- **Security cameras 📷** sweep rotating blue cones (slower detection than
-  guards); **laser tripwires** blink on/off — touching one spikes detection
-  and draws guards, but sneaking (C) crawls safely under. **Crates** are solid
-  cover that blocks sight and movement.
-- **Guard AI:** patrol waypoints with scanning pauses → stare → chase →
-  investigate last-known position → return to patrol.
-- **Scoring:** 1000 per vault + time bonus + stealth bonus (based on your
-  peak detection) − 100 per time caught. Timer runs across the whole heist.
+Open `game/index.html` in any desktop or mobile browser, or serve
+the folder with any static HTTP server:
 
-## Levels
+```sh
+npx serve game
+```
 
-1. **Vault I — The Lobby:** 3 guards, 1 camera, 1 laser. Learn the ropes.
-2. **Vault II — The Archives:** 4 guards, longer vision, faster patrols.
-3. **Vault III — The Core:** 5 guards, longer vision, faster patrols.
-4. **Vault IV — Laser Gallery:** 6 guards, horizontal maze, keycard + locked door.
-5. **Vault V — The Black Vault:** 6 guards, 3 cameras, densest maze, fastest patrols.
+No build step and no network requests: every script, style and
+sound is inside the single HTML file.
 
-## Gadgets (pickups, +50 pts each)
+## Hand-in
 
-- 🔊 **Decoy** — press Q to throw; beeps for ~3s and lures nearby
-  non-chasing guards to investigate. Inventory carries across levels.
-- 👻 **Cloak** — 6 seconds invisible (running is still loud).
-- 👢 **Speed boots** — +35% move speed for 12 seconds.
-- 🛡 **Shield** — blocks one capture, then grants 1.8s of cloak to escape.
-- 🗝 **Keycard** — walk up to a red-hatched locked door to open it
-  (shortcut; every level is also beatable without it).
-- HUD shows your inventory and active effect timers; items appear on the minimap.
+`main.ts` at the repository root is the make.fun hand-in program.
+It copies `game/` and `screenshots/` to `/output` (or
+`$MAKEFUN_OUTPUT_DIR` outside the grader) and writes
+`dossier.json` using `buildDossier` from `vendor/makefun-game.ts`,
+the unchanged library copy from the competition kit.
 
-## Extras
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
 
-- Bright, readable art drawn entirely in code: colorful floors and walls,
-  glowing vision cones, particles, noise rings, screen shake, danger
-  vignette, and a live minimap (top-right).
-- WebAudio sound effects (pickup, alarm, caught, win, footsteps) synthesized
-  in code, starting only after your first click/keypress — no autoplay noise.
-- Menu, pause, level-complete and win screens; responsive canvas that scales
-  to phone or desktop.
+Requires Node 22.18 or later.
 
-## Originality
+## Screenshots
 
-NEON SHADOW is an original game: its own name, vault layouts, art, sounds,
-and code, written for this entry. No commercial game's names, characters,
-art, music, or levels are used, and no third-party library or asset is
-vendored into `game/` — everything is drawn and synthesized in code.
+Real renders of the game live in `screenshots/`; the first by name
+is the cover image.
 
-## Repository layout (make.fun entry)
+## License
 
-- `main.ts` — Node 22 hand-in program: copies `game/` and `screenshots/` to
-  the output directory (`/output`, or `MAKEFUN_OUTPUT_DIR` locally) and
-  writes `dossier.json` with `buildDossier`.
-- `vendor/makefun-game.ts` — the make.fun kit library, copied unchanged.
-- `game/index.html` — the playable game (static, offline).
-- `screenshots/` — 3 real renders of the game running in a browser.
-- `LICENSE` — MIT.
-
-Local check: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`
-(Node 22.18+; TypeScript runs as-is, nothing to install.)
-
-## Verification
-
-- JS extracted and checked with `node --check` (syntax OK).
-- Logic unit tests run under Node against the game's exported helpers:
-  angle wrap-around, line-of-sight blocked/clear cases, raycast distances,
-  circle collision + wall sliding.
-- Every level verified: player/cash/exit/guard waypoints not inside walls,
-  guard patrol segments collision-free, and BFS reachability
-  player → cash → exit on all 5 levels (also with doors locked), every item
-  reachable.
-- `game/index.html` contains no `http://`/`https://` references and loads
-  nothing over the network.
+MIT - see [LICENSE](LICENSE).
